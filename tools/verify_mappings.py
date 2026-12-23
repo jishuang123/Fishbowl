@@ -16,6 +16,9 @@ app=QApplication([])
 out=ROOT/'.local/evidence/mappings/web'
 out.mkdir(parents=True,exist_ok=True)
 checks=[]
+if not (ROOT / "frontend/public/Resources/DeepSeek/DeepSeek.model3.json").is_file():
+    raise SystemExit("Model assets missing. Run tools/prepare_web.py with both ZIPs before verification.")
+
 with tempfile.TemporaryDirectory(prefix='user-',dir=out) as directory:
     registry=CharacterRegistry(Path(directory))
     config=InteractionConfig(registry,'deepseek')

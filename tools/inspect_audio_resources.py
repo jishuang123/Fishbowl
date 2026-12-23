@@ -6,9 +6,16 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
-parser.add_argument('--model-zip', type=Path)
+parser.add_argument('--model-zip', type=Path, help='Path to the original DeepSeek model ZIP')
 args = parser.parse_args()
-archive = args.model_zip or next(ROOT.glob('DeepSeek*.zip'))
+archive = args.model_zip
+if archive is None:
+    candidates = [path for path in ROOT.glob('DeepSeek*.zip') if path.is_file()]
+    if len(candidates) != 1:
+        parser.error('Pass --model-zip with the original DeepSeek model ZIP.')
+    archive = candidates[0]
+if not archive.is_file() or not zipfile.is_zipfile(archive):
+    parser.error('Expected a readable ZIP file. Check --model-zip.')
 extensions = {'.wav','.mp3','.ogg','.oga','.opus','.flac','.m4a','.aac','.wma','.aif','.aiff','.weba','.mp4','.webm'}
 result = {'archive':archive.name, 'fileCount':0, 'audioFiles':[], 'mediaHeaders':[],
           'motionSoundReferences':[], 'hotkeySoundConfigs':0, 'activeSoundConfigs':0,

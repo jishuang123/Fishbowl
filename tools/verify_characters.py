@@ -20,6 +20,9 @@ out.mkdir(parents=True,exist_ok=True)
 checks=[]
 haru=ROOT/'.local/sdk/CubismSdkForWeb-5-r.5/Samples/Resources/Haru/Haru.model3.json'
 
+if not haru.is_file():
+    raise SystemExit("Model assets missing. Run tools/prepare_web.py with both ZIPs before verification.")
+
 with tempfile.TemporaryDirectory(prefix='user-',dir=out) as directory:
     user=Path(directory)
     registry=CharacterRegistry(user)

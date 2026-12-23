@@ -118,7 +118,7 @@ npm.cmd run start -- --host 127.0.0.1
 
 浏览器打开 `http://127.0.0.1:5000/`。此示例保留官方背景和渲染流程，只替换模型入口并将遮罩缓冲区调整为两个；原模型的 49 组遮罩超过默认单缓冲区的 36 组容量。
 
-自动验证需在项目根目录安装开发依赖：
+在项目根目录安装开发依赖。音频清单检查直接读取原始模型包，请将 `--model-zip` 的示例路径替换为准备资源时所用的 ZIP 路径。
 
 ```powershell
 .venv\Scripts\python.exe -m pip install -r requirements-dev.txt
@@ -126,7 +126,7 @@ npm.cmd run start -- --host 127.0.0.1
 .venv\Scripts\python.exe tools\verify_frontend.py
 .venv\Scripts\python.exe tools\verify_interactions.py
 .venv\Scripts\python.exe tools\verify_idle.py
-.venv\Scripts\python.exe tools\inspect_audio_resources.py
+.venv\Scripts\python.exe tools\inspect_audio_resources.py --model-zip "C:\Downloads\DeepSeek免费公皮.zip"
 .venv\Scripts\python.exe tools\verify_audio.py
 .venv\Scripts\python.exe tools\verify_speech.py
 .venv\Scripts\python.exe tools\verify_speech_ui.py
